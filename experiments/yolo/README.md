@@ -107,18 +107,14 @@ python3 7_analyze_cancellation.py
 2. **Download YOLO weights**:
    ```bash
    cd packages/src/anytime_yolo
-   wget https://tu-dortmund.sciebo.de/s/W86QE9hUscsUPeM/download -O weights.zip
+   wget 'https://zenodo.org/records/24755201/files/weights.zip?download=1' -O weights.zip
    unzip -o weights.zip -d .
    rm weights.zip
    ```
 
 3. **Download test images**:
    ```bash
-   mkdir -p packages/src/video_publisher/images
-   cd packages/src/video_publisher/images
-   wget https://tu-dortmund.sciebo.de/s/aA9MDhgN2lBmeZk/download -O images.zip
-   unzip -o images.zip -d .
-   rm images.zip
+   python3 scripts/fetch_images.py packages/src/video_publisher/images
    ```
 
 4. **Install Python dependencies**:

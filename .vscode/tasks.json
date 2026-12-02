@@ -116,7 +116,7 @@
         {
             "label": "ROS2-Download-Weights",
             "type": "shell",
-            "command": "cd ${workspaceFolder}/packages/src/anytime_yolo && wget https://tu-dortmund.sciebo.de/s/W86QE9hUscsUPeM/download -O weights.zip && unzip -o weights.zip -d . && rm weights.zip",
+            "command": "cd ${workspaceFolder}/packages/src/anytime_yolo && wget 'https://zenodo.org/records/24755201/files/weights.zip?download=1' -O weights.zip && unzip -o weights.zip -d . && rm weights.zip",
             "problemMatcher": [],
             "presentation": {
                 "echo": true,
@@ -130,7 +130,7 @@
         {
             "label": "ROS2-Download-Images",
             "type": "shell",
-            "command": "mkdir -p ${workspaceFolder}/packages/src/video_publisher/images && cd ${workspaceFolder}/packages/src/video_publisher && wget https://tu-dortmund.sciebo.de/s/aA9MDhgN2lBmeZk/download -O images.zip && unzip -o images.zip -d . && rm images.zip",
+            "command": "python3 ${workspaceFolder}/scripts/fetch_images.py ${workspaceFolder}/packages/src/video_publisher/images",
             "problemMatcher": [],
             "presentation": {
                 "echo": true,

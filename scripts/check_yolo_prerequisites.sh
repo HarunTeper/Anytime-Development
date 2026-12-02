@@ -9,10 +9,8 @@ WORKSPACE_DIR="${WORKSPACE_DIR:-$(cd "${SCRIPT_DIR}/.." && pwd)}"
 WEIGHTS_DIR="${WORKSPACE_DIR}/packages/src/anytime_yolo/weights_32"
 WEIGHTS_PARENT="${WORKSPACE_DIR}/packages/src/anytime_yolo"
 IMAGES_DIR="${WORKSPACE_DIR}/packages/src/video_publisher/images"
-IMAGES_PARENT="${WORKSPACE_DIR}/packages/src/video_publisher"
 
-WEIGHTS_URL="https://tu-dortmund.sciebo.de/s/gmGSJEsFgwKb6MY/download"
-IMAGES_URL="https://tu-dortmund.sciebo.de/s/BQRaiztJkmx33tt/download"
+WEIGHTS_URL="https://zenodo.org/records/24755201/files/weights.zip?download=1"
 
 # Expected file counts
 EXPECTED_LAYERS=22      # layer_0.onnx .. layer_21.onnx
@@ -75,21 +73,16 @@ fi
 # ─────────────────────────────────────────────
 if ! images_complete; then
     echo "Test images incomplete or missing — downloading..."
-    mkdir -p "${IMAGES_PARENT}"
-    if wget -q --show-progress "${IMAGES_URL}" -O "${IMAGES_PARENT}/images.zip"; then
-        # Zip contains an images/ folder — extract into parent
-        unzip -o "${IMAGES_PARENT}/images.zip" -d "${IMAGES_PARENT}"
-        rm -f "${IMAGES_PARENT}/images.zip"
-    else
+    # The images are the MS COCO val2017 images with a traffic light, fetched from the COCO server
+    if ! python3 "${SCRIPT_DIR}/fetch_images.py" "${IMAGES_DIR}"; then
         echo "ERROR: Failed to download test images"
-        rm -f "${IMAGES_PARENT}/images.zip"
         errors=1
     fi
 
     # Verify after download
     if [ "${errors}" -eq 0 ] && ! images_complete; then
         image_count=$(ls "${IMAGES_DIR}"/image_*.jpg 2>/dev/null | wc -l)
-        echo "ERROR: Downloaded images archive is incomplete. Expected ${EXPECTED_IMAGES} images, found ${image_count}"
+        echo "ERROR: Downloaded images are incomplete. Expected ${EXPECTED_IMAGES} images, found ${image_count}"
         errors=1
     fi
 fi
